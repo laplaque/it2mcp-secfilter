@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "it2mcp-secfilter"
+version = "0.1.0"
+description = "Fork of it2mcp with pluggable secret redaction — terminal output is scrubbed before it reaches the MCP client"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "laplaque" },
+]
+keywords = ["mcp", "iterm2", "security", "redaction", "secrets"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "iterm2>=2.13",
+    "PyYAML>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/laplaque/it2mcp-secfilter"
+Upstream = "https://github.com/urjitbhatia/it2mcp"
+
+[project.scripts]
+it2mcp = "it2mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/it2mcp"]
