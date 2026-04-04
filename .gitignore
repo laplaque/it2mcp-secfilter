@@ -5,6 +5,11 @@ __pycache__/
 dist/
 build/
 
+# Test artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+
 # macOS
 .DS_Store
 ._*
