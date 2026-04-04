@@ -25,6 +25,12 @@ dependencies = [
     "PyYAML>=6.0",
 ]
 
+[project.optional-dependencies]
+test = [
+    "pytest>=7.4.0,<9.0.0",
+    "pytest-cov>=4.0.0,<6.0.0",
+]
+
 [project.urls]
 Homepage = "https://github.com/laplaque/it2mcp-secfilter"
 Upstream = "https://github.com/urjitbhatia/it2mcp"
@@ -34,3 +40,6 @@ it2mcp = "it2mcp.server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/it2mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
